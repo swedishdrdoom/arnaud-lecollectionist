@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arnaud for Le Collectionist</title>
+<meta name="description" content="Arnaud Korenke's application for Resort Manager Portugal at Le Collectionist, with an owner season report, a guest arrival guide and a 90-day plan.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.lecollectionist.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editorial letter. Full-bleed Le Collectionist photographs alternate with a narrow reading column;
+   the three samples sit on a tinted "desk" so Arnaud's own voice and the documents he made stay distinct. */
+:root {
+  --paper: #F3F4F1;      /* whitewash, cool */
+  --desk: #E6E8E3;       /* surface the sample documents sit on */
+  --sheet: #FFFFFF;      /* the documents themselves */
+  --ink: #15181A;
+  --muted: #5B6265;
+  --line: #D3D6D0;
+  --port: #74202F;       /* Douro port ruby: the single accent */
+  --tile: #1F4A8A;       /* azulejo cobalt: data marks only */
+  --tile-soft: #DCE4F1;
+  --peak: #0D2147;       /* peak-rate weeks: deepest cobalt */
+  --on-photo: #FFFFFF;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --measure: 40rem;
+  --wide: 72rem;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111314; --desk: #1A1D1F; --sheet: #202427; --ink: #ECEBE7; --muted: #A0A6A8;
+    --line: #33383B; --port: #E08A97; --tile: #5E86C8; --tile-soft: #26344A; --peak: #C9DAF7; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111314; --desk: #1A1D1F; --sheet: #202427; --ink: #ECEBE7; --muted: #A0A6A8;
+  --line: #33383B; --port: #E08A97; --tile: #5E86C8; --tile-soft: #26344A; --peak: #C9DAF7; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--port); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.08; }
+p { margin: 0; }
+.wrap { max-width: var(--wide); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.col { max-width: var(--measure); }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: min(88vh, 54rem); display: grid; align-items: end; color: var(--on-photo); overflow: hidden; background: #2b3a40; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.62) 100%); }
+.hero .wrap { position: relative; z-index: 1; padding-block: 3.5rem 3rem; width: 100%; }
+.hero .eyebrow { color: rgba(255,255,255,0.85); }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5.6rem); margin-top: 1rem; max-width: 15ch; letter-spacing: -0.01em; }
+.hero h1 em { font-style: italic; }
+.hero .lede { margin-top: 1.4rem; max-width: 34rem; font-size: 1.15rem; color: rgba(255,255,255,0.92); }
+.hero nav { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero nav a { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.6); padding: 0.55rem 0.9rem; border-radius: 2px; backdrop-filter: blur(4px); background: rgba(0,0,0,0.15); }
+.hero nav a:hover { background: rgba(255,255,255,0.18); }
+.credit { position: absolute; right: var(--gutter-r); top: 0.8rem; z-index: 1; font-family: var(--mono); font-size: 0.65rem; color: rgba(255,255,255,0.75); }
+
+/* ---------- Letter ---------- */
+.letter { padding-block: 5rem 4rem; }
+.letter .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+@media (min-width: 900px) { .letter .grid { grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem; } }
+.letter h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.letter .col p + p { margin-top: 1.1rem; }
+.letter .sig { margin-top: 2rem; font-family: var(--display); font-style: italic; font-size: 1.6rem; }
+.aside { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 1rem; align-content: start; }
+.aside dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.aside dd { margin: 0.15rem 0 0; }
+
+/* ---------- Regions strip ---------- */
+.regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--paper); }
+@media (max-width: 760px) { .regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.regions figure { margin: 0; position: relative; aspect-ratio: 3 / 4; max-width: 100%; overflow: hidden; background: var(--desk); }
+.regions img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.regions figure:hover img { transform: scale(1.04); }
+.regions figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 1rem; color: var(--on-photo);
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.6)); }
+.regions figcaption b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
+.regions figcaption span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+
+/* ---------- Fit / evidence ---------- */
+.fit { padding-block: 5rem; }
+.fit header { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.fit h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.split { display: flex; height: 3.2rem; border-radius: 2px; overflow: hidden; font-family: var(--mono); font-size: 0.78rem; margin-top: 0.5rem; }
+.split div { display: flex; align-items: center; padding-inline: 0.9rem; white-space: nowrap; overflow: hidden; }
+.split .owners { flex: 80; background: var(--ink); color: var(--paper); }
+.split .field { flex: 20; background: var(--port); color: var(--sheet); }
+.evidence { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 820px) { .row { grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr); align-items: baseline; } }
+.row .share { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+.row .share.o { color: var(--ink); }
+.row .share.f { color: var(--port); }
+.row h3 { font-size: 1.3rem; }
+.row p { color: var(--muted); }
+.row p strong { color: var(--ink); font-weight: 500; }
+
+/* ---------- Desk + documents ---------- */
+.desk { background: var(--desk); padding-block: 5rem; }
+.desk + .desk { padding-top: 0; }
+.desk-intro { display: grid; gap: 0.9rem; margin-bottom: 2rem; }
+.desk-intro h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.desk-intro p { max-width: var(--measure); color: var(--muted); }
+.doc { background: var(--sheet); border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 18px 40px -24px rgba(0,0,0,0.35); overflow: hidden; }
+.doc-tag { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.65rem 1.25rem; border-bottom: 1px dashed var(--line);
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--port); }
+.doc-tag span:last-child { color: var(--muted); }
+.doc-body { padding: clamp(1.25rem, 4vw, 3rem); display: grid; gap: 2.2rem; }
+.doc-body > *, .stack > * { min-width: 0; }
+.doc h3 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.doc h4 { margin: 0 0 0.6rem; font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.doc .sub { color: var(--muted); margin-top: 0.5rem; }
+.plate { margin: 0; aspect-ratio: 16 / 7; max-width: 100%; overflow: hidden; background: var(--desk); }
+.plate img { width: 100%; height: 100%; object-fit: cover; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.duo figure { margin: 0; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; background: var(--desk); }
+.duo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Owner report */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { padding: 1rem 1rem 1rem 0; display: grid; gap: 0.2rem; align-content: start; }
+.kpi b { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.kpi span { font-size: 0.85rem; color: var(--muted); }
+.kpi .delta { font-family: var(--mono); font-size: 0.75rem; color: var(--tile); }
+.season-wrap { overflow-x: auto; }
+.season { display: grid; grid-template-columns: repeat(26, minmax(1.35rem, 1fr)); gap: 3px; min-width: 38rem; }
+.wk { height: 3.2rem; border-radius: 2px; background: var(--sheet); border: 1px solid var(--line); position: relative; }
+.wk.b { background: var(--tile); border-color: var(--tile); }
+.wk.b.pk { background: var(--peak); border-color: var(--peak); }
+.wk.gap { background: repeating-linear-gradient(135deg, var(--sheet) 0 4px, var(--tile-soft) 4px 8px); border-color: var(--tile); }
+.months { display: grid; grid-template-columns: repeat(26, minmax(1.35rem, 1fr)); gap: 3px; min-width: 38rem; margin-top: 0.4rem;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: -0.12em; margin-right: 0.4rem; border: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (min-width: 820px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; } }
+.recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.recs li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.6rem; }
+.recs li > span { font-family: var(--display); font-size: 1.4rem; color: var(--port); line-height: 1.2; }
+.recs b { font-weight: 600; }
+.recs p { color: var(--muted); font-size: 0.95rem; }
+.ask { border-left: 2px solid var(--port); padding: 0.2rem 0 0.2rem 1.2rem; }
+.ask p + p { margin-top: 0.8rem; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th, .tbl td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-family: var(--mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tbl td.r, .tbl th.r { text-align: right; padding-right: 0; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.45rem; border-radius: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.now { color: var(--port); }
+.pill.pre { color: var(--tile); }
+.pill.ok { color: var(--muted); }
+.fine { font-size: 0.82rem; color: var(--muted); }
+
+/* Guest guide */
+.guide .welcome { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (min-width: 860px) { .guide .welcome { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; } }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+.lang button { font: inherit; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; padding: 0.4rem 0.8rem; background: transparent; color: var(--muted); border: 0; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.note { font-family: var(--display); font-size: 1.22rem; line-height: 1.55; }
+.note p + p { margin-top: 0.9rem; }
+.party { display: grid; gap: 0.7rem; align-content: start; border-top: 1px solid var(--ink); padding-top: 1rem; }
+.party-list { margin: 0; display: grid; gap: 0.7rem; }
+.party-list div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.8rem; font-size: 0.93rem; }
+.party-list dt { font-weight: 600; }
+.party-list dd { margin: 0; color: var(--muted); }
+.days { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--ink); }
+.days li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 820px) { .days li { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 14rem); } }
+.days time { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); padding-top: 0.25rem; }
+.days time b { display: block; color: var(--ink); font-weight: 500; font-size: 0.85rem; }
+.days h5 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
+.days p { font-size: 0.95rem; color: var(--muted); margin-top: 0.2rem; }
+.days .for { font-size: 0.82rem; color: var(--port); grid-column: 2; }
+@media (min-width: 820px) { .days .for { grid-column: 3; padding-top: 0.3rem; } }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+.words div { border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.words b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; display: block; }
+.words span { font-size: 0.85rem; color: var(--muted); }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.95rem; }
+.checklist li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.4rem; }
+.checklist li::before { content: "✓"; color: var(--tile); font-weight: 600; }
+
+/* 90-day plan */
+.plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+@media (min-width: 900px) { .plan { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.month { padding: 1.4rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; align-content: start; }
+@media (min-width: 900px) { .month { padding: 1.4rem 1.6rem 1.6rem; border-bottom: 0; border-left: 1px solid var(--line); } .month:first-child { border-left: 0; padding-left: 0; } }
+.month header { display: grid; gap: 0.3rem; }
+.month h3 { font-size: 1.9rem; }
+.month .theme { color: var(--port); font-weight: 500; }
+.month ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+.month li { font-size: 0.93rem; color: var(--muted); padding-left: 0.9rem; border-left: 1px solid var(--line); }
+.month li b { color: var(--ink); font-weight: 600; }
+.month .out { font-family: var(--mono); font-size: 0.74rem; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 0.8rem; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.78rem; }
+.loop span { padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 2px; background: var(--sheet); }
+.loop i { font-style: normal; color: var(--muted); }
+
+/* How it was made */
+.made { padding-block: 5rem; }
+.made .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+@media (min-width: 900px) { .made .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
+.made h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 1.6rem; color: var(--port); line-height: 1.1; }
+.steps b { display: block; font-weight: 600; }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+
+/* Close */
+.close { position: relative; color: var(--on-photo); background: #2b2f2a; overflow: hidden; }
+.close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.close::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.15) 100%); }
+.close .wrap { z-index: 1; }
+.close .wrap { position: relative; padding-block: 6rem; display: grid; gap: 1.4rem; }
+.close h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 18ch; }
+.close p { max-width: 34rem; color: rgba(255,255,255,0.9); }
+.contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.contact span { font-family: var(--mono); font-size: 0.85rem; padding: 0.55rem 0.9rem; border: 1px solid rgba(255,255,255,0.6); border-radius: 2px; background: rgba(0,0,0,0.2); user-select: all; }
+footer.foot { padding-block: 2rem; font-size: 0.8rem; color: var(--muted); }
+footer.foot .wrap { display: grid; gap: 0.4rem; }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img src="https://cdn.lecollectionist.com/__lecollectionist__/production/destinations/38/IUMdLBpdSjOKhYjFOo8u_b2c0864b-cf33-4bb1-f1e8-4bfd58cb7d4d.jpg?width=2400&q=60" alt="Wooden boardwalk over the dunes on the Portuguese coast" fetchpriority="high">
+  <span class="credit">Photo: Le Collectionist</span>
+  <div class="wrap">
+    <p class="eyebrow">For Juliet · Resort Manager Portugal · Le Collectionist</p>
+    <h1>Juliet, my first season in <em>Portugal</em> starts here.</h1>
+    <p class="lede">I'm Arnaud Korenke. For fifteen years I have produced work for demanding clients: contracting villas, running six-figure budgets and looking after the people nobody can afford to disappoint. This page shows how I would do the same for your owners and guests.</p>
+    <nav aria-label="Sections">
+      <a href="#owner-report">Owner report</a>
+      <a href="#guest-guide">Guest guide</a>
+      <a href="#plan">First 90 days</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= LETTER ================= -->
+<section class="letter">
+  <div class="wrap grid">
+    <dl class="aside">
+      <div><dt>Applying for</dt><dd>Resort Manager Portugal<br>Lisbon · Comporta · Algarve · Douro</dd></div>
+      <div><dt>Available</dt><dd>Early January 2027, based in Lisbon</dd></div>
+      <div><dt>Languages</dt><dd>French and German (native), English (fluent), Portuguese (basic, coming back fast)</dd></div>
+      <div><dt>Licence</dt><dd>Valid driving licence</dd></div>
+    </dl>
+    <div class="col stack">
+      <p class="eyebrow">A note before the samples</p>
+      <h2>Why I made you a page instead of another PDF</h2>
+      <p>Your job description says the Resort Manager makes sure every property is "fully prepped and personalized". I read that as the standard for everything the destination sends out: to guests, to owners and to Paris.</p>
+      <p>So I made three working samples, each written for one specific reader: a season report for the owners of Villa Carragueira, an arrival guide for a family staying at Casa Vale do Sino during the harvest, and the plan for my first 90 days. I used the photography and public details from your own listings, so you can judge the work against your real portfolio.</p>
+      <p>I built them with an AI assistant, the same way I would in the role. The tool drafts quickly. I decide what goes in, check every fact against the source and put my name on it. That is how one manager can give every owner and every arrival this level of attention in peak season.</p>
+      <p class="sig">Arnaud</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGIONS ================= -->
+<section class="regions" aria-label="The four regions">
+  <figure>
+    <img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/destinations/726/JO3BAfbdQgSoVxb08GV5_3dbea8ca-fd55-4311-957b-10c51b6f92a3.jpg?width=900&q=55" alt="Yellow trams on a steep street in Lisbon">
+    <figcaption><b>Lisbon</b><span>Base · owners · Paris line</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/destinations/40/t1NTiixcQF2GKsfwVYUe_10949386-0ea7-4e68-d17e-bb0ebcba54f8.jpg?width=900&q=55" alt="An Atlantic wave breaking off Comporta">
+    <figcaption><b>Comporta</b><span>~1h15 from Lisbon</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/destinations/240/cmi4xpEShOrd1RJrKi66_61aee579-eca2-47d9-bfaf-9c9add6252ad.jpg?width=900&q=55" alt="Ochre sea cliffs in the Algarve">
+    <figcaption><b>Algarve</b><span>~2h45 from Lisbon</span></figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/destinations/580/1KiUpzFYS9iT8emZ7Xee_859509dc-a7b1-4fab-8acc-b559e318573d.jpg?width=900&q=55" alt="The Douro river winding between terraced hills">
+    <figcaption><b>Douro</b><span>~3h30 from Lisbon</span></figcaption>
+  </figure>
+</section>
+
+<!-- ================= FIT ================= -->
+<section class="fit">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">The role, against what I have done</p>
+      <h2>Four-fifths of this job is owners. That is the part I know best.</h2>
+      <div class="split" role="img" aria-label="80 percent owner account management and CRM, 20 percent field operations">
+        <div class="owners">80% · Owners, contracts, CRM, Paris</div>
+        <div class="field">20% · Field</div>
+      </div>
+    </header>
+    <div class="evidence">
+      <div class="row">
+        <span class="share o">Owners</span>
+        <h3>High-level owner diplomacy</h3>
+        <p>Since 2021 my own company, TEIA.ONE, has kept <strong>long-term relationships with senior clients and high-net-worth individuals</strong>. Before that I looked after A-list talent from entertainment and fashion. I know how to say no to someone used to hearing yes, and keep the relationship.</p>
+      </div>
+      <div class="row">
+        <span class="share o">Owners</span>
+        <h3>Portfolio and contracts</h3>
+        <p>I have <strong>sourced, negotiated and contracted luxury villas, hotels and agencies</strong> across Europe as shoot locations and crew accommodation. I've negotiated with property owners from the other side of the table, so I know what they worry about.</p>
+      </div>
+      <div class="row">
+        <span class="share o">Owners</span>
+        <h3>Budget and financial control</h3>
+        <p>I've had <strong>financial responsibility for budgets in the high six figures</strong> and annual budgets of six to seven figures. Approved budgets are a commitment, and I report against them line by line.</p>
+      </div>
+      <div class="row">
+        <span class="share o">Owners</span>
+        <h3>CRM and admin rigour</h3>
+        <p>I work in <strong>HubSpot, Notion, Trello and Basecamp</strong>. At HEIMAT TBWA I introduced productivity and project-management workflows to tighten internal processes. If it isn't in the CRM, it didn't happen.</p>
+      </div>
+      <div class="row">
+        <span class="share o">Paris</span>
+        <h3>Head-office alignment</h3>
+        <p>French is one of my <strong>native languages</strong>, so the line to Paris is easy. I'm used to translating a central brief into local reality without losing the standard.</p>
+      </div>
+      <div class="row">
+        <span class="share f">Field</span>
+        <h3>Local Representatives and suppliers</h3>
+        <p>I have <strong>recruited, led and trained production teams of 30+</strong> and coordinated vendors and local partners across countries, usually on a deadline that could not move.</p>
+      </div>
+      <div class="row">
+        <span class="share f">Field</span>
+        <h3>Guests and problems on site</h3>
+        <p>My career is real-time problem solving for people who expect everything to work. Every year since 2024 I've run <strong>artist care and stage management at Waking Life festival in Portugal</strong>, so I already know how things work on the ground here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OWNER REPORT ================= -->
+<section class="desk" id="owner-report">
+  <div class="wrap">
+    <div class="desk-intro">
+      <p class="eyebrow">Sample 1 of 3 · the 80%</p>
+      <h2>An end-of-season report for an owner</h2>
+      <p>Owners of homes like this want three things in November: what happened, what it earned, and what I propose for next year. This report fits all of that on one screen and ends with a clear request.</p>
+    </div>
+
+    <article class="doc">
+      <div class="doc-tag"><span>Sample by Arnaud Korenke</span><span>Illustrative figures · not Le Collectionist data</span></div>
+      <figure class="plate"><img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/houses/2789/photos/VieMRDlVTupVFXTOg0Gq_d1bddff3-fffd-4296-d509-cd5f87f8423d.jpg?width=1800&q=60" alt="Aerial view of Villa Carragueira among pines and gardens in Comporta"></figure>
+      <div class="doc-body">
+        <header>
+          <p class="eyebrow">Season review · May–October 2026 · Prepared 30 November 2026</p>
+          <h3>Villa Carragueira, Comporta &amp; Melides</h3>
+          <p class="sub">7 bedrooms · 14 guests · 700 m² · rated 5 out of 5 by guests</p>
+        </header>
+
+        <div class="kpis" id="kpis">
+          <div class="kpi"><span>Weeks let</span><b class="num" data-k="weeks">–</b><span class="delta" data-k="weeksDelta">–</span></div>
+          <div class="kpi"><span>Occupancy</span><b class="num" data-k="occ">–</b><span class="delta" data-k="occDelta">–</span></div>
+          <div class="kpi"><span>Gross rental</span><b class="num" data-k="rev">–</b><span class="delta">at public weekly rates</span></div>
+          <div class="kpi"><span>Guest rating</span><b class="num">5.0</b><span class="delta">public listing rating</span></div>
+        </div>
+
+        <div>
+          <h4>The season, week by week (Saturday changeovers)</h4>
+          <div class="season-wrap">
+            <div class="season" id="season" role="img" aria-label="26 weeks from 2 May to 24 October 2026, showing which weeks were let"></div>
+            <div class="months" id="months" aria-hidden="true"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--peak);border-color:var(--peak)"></i>Let, peak rate</span>
+            <span><i style="background:var(--tile);border-color:var(--tile)"></i>Let, shoulder rate</span>
+            <span><i style="background:repeating-linear-gradient(135deg,var(--sheet) 0 3px,var(--tile-soft) 3px 6px);border-color:var(--tile)"></i>Open: where 2027 can grow</span>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <h4>What I propose for 2027</h4>
+            <ol class="recs">
+              <li><span>i</span><div><b>Four-night stays in May and early June.</b><p>The open weeks sit between full weeks. Shorter stays there are easier to sell than a full week and keep peak rates untouched.</p></div></li>
+              <li><span>ii</span><div><b>Offer 19 September to past guests first.</b><p>It's a single open week between two bookings. A personal note to guests who rated you 5 out of 5 sells it without any public discount.</p></div></li>
+              <li><span>iii</span><div><b>Market October as a sports and wellness week.</b><p>The heated pool, gym, tennis and football pitch make Carragueira one of the few homes in Comporta that still works in October. French families travel for Toussaint from 17 October.</p></div></li>
+            </ol>
+          </div>
+          <div class="stack">
+            <h4>Before next season</h4>
+            <table class="tbl">
+              <thead><tr><th>Item</th><th>Status</th><th class="r">By</th></tr></thead>
+              <tbody>
+                <tr><td>Tennis court resurfacing quote</td><td><span class="pill now">Needs your approval</span></td><td class="r num">15 Jan</td></tr>
+                <tr><td>Pool heater service</td><td><span class="pill pre">Booked</span></td><td class="r num">28 Feb</td></tr>
+                <tr><td>New photos of gym and sports areas</td><td><span class="pill now">Needs your approval</span></td><td class="r num">20 Mar</td></tr>
+                <tr><td>Pre-season inspection with you</td><td><span class="pill pre">Proposed</span></td><td class="r num">Week of 15 Mar</td></tr>
+                <tr><td>Inventory and linen count</td><td><span class="pill ok">On plan</span></td><td class="r num">1 Apr</td></tr>
+              </tbody>
+            </table>
+            <div class="ask">
+              <p><b>My one request this month.</b> Could we extend our exclusivity to cover October? Your home earns its rate from May to September. October is where I believe it can earn more, and I would like to prove it with you.</p>
+              <p class="fine">I'll call you next week to talk it through, and I'm happy to come to Comporta in person.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fine" id="method"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GUEST GUIDE ================= -->
+<section class="desk" id="guest-guide">
+  <div class="wrap">
+    <div class="desk-intro">
+      <p class="eyebrow">Sample 2 of 3 · the 20%</p>
+      <h2>A guest arrival guide for one specific family</h2>
+      <p>The family is fictional. The house is real, and every detail about it comes from your public listing. The guide arrives two weeks before the stay, in the family's own language. Try the toggle.</p>
+    </div>
+
+    <article class="doc guide">
+      <div class="doc-tag"><span>Sample by Arnaud Korenke</span><span>Fictional guests · house details from the public listing</span></div>
+      <figure class="plate"><img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/houses/7353/photos/Os5keq6GRYOuqoC6RYXh_b21098e8-7a76-4475-ee29-0ed6499dacd3.jpg?width=1800&q=60" alt="The pool and lawn at Casa Vale do Sino in the Douro Valley"></figure>
+      <div class="doc-body">
+        <header>
+          <p class="eyebrow">Casa Vale do Sino · Douro Valley · Saturday 11 to Saturday 18 September 2027</p>
+          <h3>Welcome to the harvest, Weber-Laurent family</h3>
+        </header>
+
+        <div class="welcome">
+          <div class="stack">
+            <div class="lang" role="group" aria-label="Language of the welcome note">
+              <button type="button" id="lang-en" aria-pressed="true" data-lang="en">English</button>
+              <button type="button" id="lang-fr" aria-pressed="false" data-lang="fr">Français</button>
+            </div>
+            <div class="note" data-note="en">
+              <p>Dear Sabine, dear Marc,</p>
+              <p>You arrive in the middle of the <em>vindima</em>, the grape harvest, which is the best week of the year in the Douro. The house is ready for all six of you. Lena and Theo share the room with four single beds and can arrange it however they like.</p>
+              <p>Our chef has Theo's gluten-free list, and nothing reaches the table without being checked. Ruth, we have asked the house team for the room with the fewest steps to the terrace.</p>
+              <p>Marc, there is something from 1977 in the cellar for Wednesday night.</p>
+            </div>
+            <div class="note" data-note="fr" hidden>
+              <p>Chère Sabine, cher Marc,</p>
+              <p>Vous arrivez en pleines <em>vindimas</em>, les vendanges : la plus belle semaine de l'année dans le Douro. La maison est prête pour vous six. Lena et Theo partagent la chambre aux quatre lits simples, à aménager comme ils le souhaitent.</p>
+              <p>Notre chef a la liste sans gluten de Theo, et rien n'arrive à table sans avoir été vérifié. Ruth, nous avons demandé à l'équipe de la maison la chambre avec le moins de marches jusqu'à la terrasse.</p>
+              <p>Marc, une bouteille de 1977 vous attend à la cave pour mercredi soir.</p>
+            </div>
+          </div>
+          <div class="party">
+            <p class="eyebrow">Who we are expecting</p>
+            <dl class="party-list">
+            <div><dt>Sabine</dt><dd>Runs every morning: route through the vineyard terraces in your welcome pack</dd></div>
+            <div><dt>Marc</dt><dd>Port collector, born 1977, a declared vintage year</dd></div>
+            <div><dt>Lena, 11</dt><dd>Wants to see how wine is made, start to finish</dd></div>
+            <div><dt>Theo, 8</dt><dd>Coeliac. Gluten-free menu and bakery order confirmed</dd></div>
+            <div><dt>Ruth</dt><dd>Prefers few stairs. Afternoon sauna booked daily</dd></div>
+            <div><dt>Julien</dt><dd>Arrives Monday from Paris. Separate transfer arranged</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="duo">
+          <figure><img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/houses/7353/photos/oO0fTZ7QGuiawteIM2pQ_277a50bf-0b77-4860-8151-cb2945190d11.jpg?width=900&q=55" alt="Vaulted dining room with woven lamps at Casa Vale do Sino"></figure>
+          <figure><img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/houses/7353/photos/b22aKY48QVODOvYJj7M1_acea234f-2d27-4cda-c6ea-448332e842cc.jpg?width=900&q=55" alt="Wine shelves and an antique cabinet at Casa Vale do Sino"></figure>
+        </div>
+
+        <div>
+          <h4>Your week, proposed. Change anything with one message to your concierge</h4>
+          <ol class="days">
+            <li><time><b>Sat 11</b>Arrival</time><div><h5>Porto airport to the valley</h5><p>Your driver meets you at arrivals. A gluten-free welcome tray and chilled white port and tonic wait on the terrace.</p></div><span class="for">Everyone · private transfer</span></li>
+            <li><time><b>Sun 12</b>Slow day</time><div><h5>Breakfast on the terrace, then the pool</h5><p>Breakfast is prepared at the house every morning. The salt-water pool is unheated, so it's warmest after lunch.</p></div><span class="for">Included in your stay</span></li>
+            <li><time><b>Mon 13</b>Harvest</time><div><h5>A morning picking with a family quinta</h5><p>Lena follows the grapes from the vine to the press. In the evening the children can join the foot-treading in the <em>lagar</em>.</p></div><span class="for">For Lena and Theo</span></li>
+            <li><time><b>Tue 14</b>River</time><div><h5>Rabelo boat from Pinhão</h5><p>Start at Pinhão station to see its azulejo panels of the harvest, then take a traditional boat up the river. Lunch on board, gluten-free for Theo.</p></div><span class="for">Step-free boarding confirmed for Ruth</span></li>
+            <li><time><b>Wed 15</b>Dinner</time><div><h5>Private chef at the house</h5><p>An entirely gluten-free menu, so nobody eats something different. Marc's 1977 vintage port is decanted at five.</p></div><span class="for">For Marc</span></li>
+            <li><time><b>Thu 16</b>Free</time><div><h5>Nothing planned, on purpose</h5><p>The sauna, a long lunch, and the home cinema with the children's film list already loaded.</p></div><span class="for">Sauna 16:00 for Ruth</span></li>
+            <li><time><b>Fri 17</b>View</time><div><h5>Picnic at the São Leonardo de Galafura viewpoint</h5><p>One of the widest views over the valley. The basket is packed at the house, with Theo's food in a separate box.</p></div><span class="for">Everyone</span></li>
+            <li><time><b>Sat 18</b>Departure</time><div><h5>Late check-out, if the next guests allow it</h5><p>We'll confirm on Thursday. Your driver is booked for the afternoon flight.</p></div><span class="for">To confirm</span></li>
+          </ol>
+        </div>
+
+        <div class="two">
+          <div>
+            <h4>Before you travel</h4>
+            <ul class="checklist">
+              <li>Send flight numbers for everyone, including Julien's from Paris</li>
+              <li>Confirm Theo's allergy list (we have the one from your booking)</li>
+              <li>Tell us if Ruth would like a mobility aid at the house</li>
+              <li>Pack light layers. Valley mornings in September are cool</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Five words for the week</h4>
+            <div class="words">
+              <div><b>Vindima</b><span>the harvest</span></div>
+              <div><b>Obrigado / a</b><span>thank you (m / f)</span></div>
+              <div><b>Saúde</b><span>cheers</span></div>
+              <div><b>Sem glúten</b><span>gluten-free</span></div>
+              <div><b>Miradouro</b><span>viewpoint</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="fine">House details used: 7 bedrooms including one with four single beds, unheated salt-water pool, sauna, home cinema, wine cellar, breakfast preparation and 7-day housekeeping from the Signature Collection services. All taken from the Casa Vale do Sino listing on lecollectionist.com.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 90-DAY PLAN ================= -->
+<section class="desk" id="plan">
+  <div class="wrap">
+    <div class="desk-intro">
+      <p class="eyebrow">Sample 3 of 3 · the roadmap</p>
+      <h2>My first 90 days: January to March 2027</h2>
+      <p>The season starts in May, but it's won in the winter. The plan below follows your job description: owners and CRM first, then the network, then the field. It ends with a readiness report to Paris on 31 March.</p>
+    </div>
+
+    <article class="doc">
+      <div class="doc-tag"><span>Sample by Arnaud Korenke</span><span>To be adjusted with you in week one</span></div>
+      <div class="doc-body">
+        <div class="plan">
+          <section class="month">
+            <header><p class="eyebrow">January</p><h3>Listen</h3><p class="theme">Owners, Paris, the CRM</p></header>
+            <ul>
+              <li><b>Week 1 in Paris.</b> Budgets, central processes, and the people I'll be working with in Revenue, Business Development and Guest Relations.</li>
+              <li><b>Meet every owner.</b> In person where I can, starting with the highest-earning homes. One question for each: what went wrong last year?</li>
+              <li><b>CRM audit.</b> Every villa checked for a complete contract, technical sheet and legal documents. Gaps listed with owners and deadlines.</li>
+              <li><b>Deputy RM.</b> Set up a weekly one-to-one and agree who owns what.</li>
+            </ul>
+            <p class="out">By 31 Jan: owner map + CRM gap list to Paris</p>
+          </section>
+          <section class="month">
+            <header><p class="eyebrow">February</p><h3>Build</h3><p class="theme">Network, pricing, content</p></header>
+            <ul>
+              <li><b>Local Representatives.</b> Review last season's performance and invoices, decide who returns, and start recruiting for the gaps by region.</li>
+              <li><b>Suppliers.</b> Renew or retender cleaning, maintenance, chefs and transfers against the approved budget.</li>
+              <li><b>2027 pricing.</b> Review each home's calendar with Revenue. Propose shoulder-season changes like the ones for Carragueira above.</li>
+              <li><b>Content.</b> List every villa whose photos or descriptions are holding it back, and book shoots before the gardens are at their best.</li>
+            </ul>
+            <p class="out">By 28 Feb: Representative network signed, pricing proposals to owners</p>
+          </section>
+          <section class="month">
+            <header><p class="eyebrow">March</p><h3>Inspect</h3><p class="theme">Field readiness</p></header>
+            <ul>
+              <li><b>Pre-season inspections.</b> Every home, driving one region per week. Snag lists sent to owners within 48 hours.</li>
+              <li><b>Stock and inventory.</b> Linen, amenities and resort stock counted against the budget.</li>
+              <li><b>Operations Committee.</b> Fix the weekly rhythm with the concierge team before the first arrivals.</li>
+              <li><b>Training.</b> One day with all Local Representatives on Le Collectionist standards, check-in to check-out.</li>
+            </ul>
+            <p class="out">By 31 Mar: season readiness report to Paris</p>
+          </section>
+        </div>
+        <div>
+          <h4>The March inspection loop</h4>
+          <div class="loop" aria-label="Lisbon to Comporta to Algarve to Douro and back to Lisbon">
+            <span>Lisbon region</span><i>→</i><span>Comporta &amp; Melides</span><i>→</i><span>Algarve</span><i>→</i><span>Douro &amp; Porto</span><i>→</i><span>Lisbon</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= HOW IT WAS MADE ================= -->
+<section class="made">
+  <div class="wrap grid">
+    <div class="stack col">
+      <p class="eyebrow">How these were made</p>
+      <h2>The tools are new. The standard isn't.</h2>
+      <p>Each sample started from public information on your site and a short brief from me. An AI assistant drafted it, and I edited it like a producer: cut what a reader doesn't need, check every fact, and make sure it sounds like a person who knows the house.</p>
+      <p>In the role, the source would be the CRM rather than the website. Every owner note, guest preference and inspection report would feed the next document. The more carefully the CRM is kept, the more personal everything we send becomes. That's another reason I care about the 80%.</p>
+    </div>
+    <ol class="steps">
+      <li><div><b>Brief</b><p>Who is reading, what they care about, and what I need from them.</p></div></li>
+      <li><div><b>Source</b><p>Only verified facts: the listing, the contract, the CRM history, the guest's own words.</p></div></li>
+      <li><div><b>Draft</b><p>The assistant writes a first version in minutes, in English, French or another language.</p></div></li>
+      <li><div><b>Check and sign</b><p>I read every line against the source and send it under my name. No document goes out unchecked.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="close" id="contact">
+  <img loading="lazy" src="https://cdn.lecollectionist.com/__lecollectionist__/production/houses/2789/photos/b9jSg1RoT9qhtEj425xn_44efb936-9eac-4bf6-a2d9-4d4f66896cf3.jpg?width=2000&q=55" alt="">
+  <div class="wrap">
+    <p class="eyebrow" style="color:rgba(255,255,255,0.8)">Next step</p>
+    <h2>I'd be glad to walk you through any of this.</h2>
+    <p>In Lisbon, in Paris or on a call, whichever suits you. I can start in early January.</p>
+    <div class="contact">
+      <span>arnaud.korenke@pm.me</span>
+      <span>+49 151 70 1985 05</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Prepared by Arnaud Korenke for Le Collectionist, November 2026. This is a personal application, not a Le Collectionist publication.</p>
+    <p>All photographs © Le Collectionist, shown from lecollectionist.com. The owner report uses illustrative figures and the guest family is fictional.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---- Owner report: one data source drives the strip and every headline number ---- */
+  var PEAK = 27840, SHOULDER = 16875;           // public weekly range on the listing
+  var START = new Date(Date.UTC(2026, 4, 2));    // Saturday 2 May 2026
+  // 1 = let, 0 = open. 26 Saturday changeovers, 2 May to 24 Oct 2026.
+  var LET = [0,1,0,1,1, 0,1,1,1, 1,1,1,1, 1,1,1,1,1, 1,1,0,1, 1,0,0,0];
+  var LAST_YEAR_WEEKS = 16;
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  var season = document.getElementById("season");
+  var months = document.getElementById("months");
+  var weeks = 0, rev = 0, peakWeeks = 0, lastMonth = -1;
+  LET.forEach(function (isLet, i) {
+    var d = new Date(START.getTime() + i * 7 * 864e5);
+    var m = d.getUTCMonth();
+    var peak = (m === 6 || m === 7);              // weeks starting in July or August
+    var cell = document.createElement("div");
+    cell.className = "wk " + (isLet ? "b" + (peak ? " pk" : "") : "gap");
+    var label = d.getUTCDate() + " " + MONTHS[m] + ": " + (isLet ? "let at " + (peak ? "peak" : "shoulder") + " rate" : "open");
+    cell.title = label;
+    season.appendChild(cell);
+    var mm = document.createElement("span");
+    mm.textContent = m !== lastMonth ? MONTHS[m] : "";
+    months.appendChild(mm);
+    lastMonth = m;
+    if (isLet) { weeks++; rev += peak ? PEAK : SHOULDER; if (peak) peakWeeks++; }
+  });
+  var occ = Math.round(weeks / LET.length * 100);
+  var lastOcc = Math.round(LAST_YEAR_WEEKS / LET.length * 100);
+  var fmt = function (n) { return "€" + Math.round(n / 1000).toLocaleString("en-GB") + "k"; };
+  var set = function (k, v) { var el = document.querySelector('[data-k="' + k + '"]'); if (el) el.textContent = v; };
+  set("weeks", weeks + " / " + LET.length);
+  set("weeksDelta", "+" + (weeks - LAST_YEAR_WEEKS) + " weeks on 2025");
+  set("occ", occ + "%");
+  set("occDelta", "+" + (occ - lastOcc) + " pts on 2025");
+  set("rev", fmt(rev));
+  document.getElementById("method").textContent =
+    "How the figures are built: " + peakWeeks + " peak weeks at €" + PEAK.toLocaleString("en-GB") +
+    " and " + (weeks - peakWeeks) + " shoulder weeks at €" + SHOULDER.toLocaleString("en-GB") +
+    ", the weekly range shown on the public listing. The booking pattern and the 2025 comparison are illustrative.";
+
+  /* ---- Guest guide: EN / FR toggle ---- */
+  var buttons = document.querySelectorAll(".lang button");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll("[data-note]").forEach(function (n) { n.hidden = n.getAttribute("data-note") !== lang; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
